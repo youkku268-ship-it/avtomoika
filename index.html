@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сияние — Автомойка, Детейлинг и Шиномонтаж в Омске</title>
+    <style>
+        :root {
+            --primary: #FF7F00; /* Оранжевый акцент */
+            --bg-dark: #151515;
+            --bg-card: #222222;
+            --text-main: #F5F5F5;
+            --text-muted: #999999;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        
+        /* Хедер */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(21, 21, 21, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #333; }
+        .logo { font-size: 26px; font-weight: 900; text-transform: uppercase; color: var(--primary); letter-spacing: 1px; }
+        .logo span { color: #fff; }
+        .header-contacts { display: flex; align-items: center; gap: 15px; }
+        .phone { font-size: 18px; font-weight: bold; color: #fff; text-decoration: none; }
+        .btn { background: var(--primary); color: #000; padding: 10px 20px; border-radius: 5px; font-weight: bold; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; display: inline-block;}
+        .btn:hover { background: #e67300; }
+
+        /* Главный экран */
+        .hero { position: relative; padding: 140px 5% 100px; text-align: center; background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=2000&auto=format&fit=crop') center/cover; }
+        .hero h1 { font-size: 52px; margin-bottom: 20px; line-height: 1.2; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 20px; color: #ccc; margin-bottom: 30px; max-width: 650px; margin-left: auto; margin-right: auto; }
+        .hero-badges { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+        .badge { background: rgba(255, 127, 0, 0.1); color: var(--primary); padding: 8px 15px; border-radius: 20px; border: 1px solid var(--primary); font-weight: 500; font-size: 14px; }
+
+        /* Услуги */
+        .section-title { text-align: center; font-size: 36px; margin: 70px 0 40px; }
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 5%; }
+        .service-card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #333; transition: transform 0.3s; }
+        .service-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .service-img { height: 220px; background-size: cover; background-position: center; }
+        .service-content { padding: 25px; }
+        .service-content h3 { font-size: 22px; margin-bottom: 10px; color: #fff; }
+        .service-content p { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.3s; }
+        .btn-outline:hover { background: var(--primary); color: #000; }
+
+        /* Преимущества */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 0 5%; margin-top: 40px; }
+        .feature-item { background: var(--bg-card); padding: 25px; border-radius: 10px; text-align: center; border: 1px solid #333; }
+        .feature-item h4 { color: var(--primary); margin-bottom: 10px; font-size: 18px; }
+        .feature-item p { font-size: 14px; color: var(--text-muted); }
+
+        /* Форма записи */
+        .booking { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); padding: 50px; border-radius: 10px; margin: 70px 5%; text-align: center; border: 1px solid var(--primary); }
+        .booking h2 { font-size: 32px; margin-bottom: 15px; }
+        .booking p { color: var(--text-muted); margin-bottom: 30px; }
+        .form-group { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        .form-group input { padding: 15px; border-radius: 5px; border: 1px solid #444; background: #111; color: #fff; font-size: 16px; }
+        .form-group input:focus { outline: none; border-color: var(--primary); }
+
+        /* Футер */
+        footer { text-align: center; padding: 40px 5%; border-top: 1px solid #333; color: var(--text-muted); font-size: 14px; margin-top: 70px; }
+        footer p { margin-bottom: 8px; }
+        .footer-time { color: var(--primary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Сияние<span>.</span></div>
+        <div class="header-contacts">
+            <a href="tel:+79136423333" class="phone">+7 (913) 642-33-33</a>
+            <a href="#booking" class="btn">Записаться</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Профессиональный уход.<br><span>Безупречное сияние.</span></h1>
+        <p>Автомойка, детейлинг и шиномонтаж в Омске. Работаем 24/7, чтобы ваш автомобиль выглядел идеально в любое время.</p>
+        <div class="hero-badges">
+            <span class="badge">⏰ Круглосуточно</span>
+            <span class="badge">⭐ 4.3 на Яндекс.Картах</span>
+            <span class="badge">✨ Без разводов</span>
+            <span class="badge">🛠 Шиномонтаж</span>
+        </div>
+    </section>
+
+    <h2 class="section-title">Наши услуги</h2>
+    <div class="services">
+        <div class="service-card">
+            <!-- Заменить на фото их мойки -->
+            <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="service-content">
+                <h3>Автомойка</h3>
+                <p>Качественная мойка кузова и салона. Аккуратно, быстро и без разводов. Работаем с любыми классами авто.</p>
+                <a href="#booking" class="btn-outline">Записаться</a>
+            </div>
+        </div>
+        <div class="service-card">
+            <!-- Заменить на их фото детейлинга -->
+            <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="service-content">
+                <h3>Детейлинг</h3>
+                <p>Глубокая химчистка салона, полировка кузова, нанесение защитных покрытий. Вернем автомобилю заводской блеск.</p>
+                <a href="#booking" class="btn-outline">Узнать цену</a>
+            </div>
+        </div>
+        <div class="service-card">
+            <!-- Заменить на их фото шиномонтажа -->
+            <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1578844251758-2f71da64c96f?q=80&w=800&auto=format&fit=crop');"></div>
+            <div class="service-content">
+                <h3>Шиномонтаж</h3>
+                <p>Сезонная смена шин, балансировка, ремонт проколов. Современное оборудование и опытные мастера.</p>
+                <a href="#booking" class="btn-outline">Записаться</a>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Почему выбирают нас</h2>
+    <div class="features">
+        <div class="feature-item">
+            <h4>Круглосуточно</h4>
+            <p>Приезжайте в любое время дня и ночи — мы всегда на посту.</p>
+        </div>
+        <div class="feature-item">
+            <h4>Опытные мастера</h4>
+            <p>Наши специалисты знают своё дело. Клиенты хвалят мастера Владимира!</p>
+        </div>
+        <div class="feature-item">
+            <h4>Без разводов</h4>
+            <p>Тщательно сушим кузов. Никаких пятен и разводов после мойки.</p>
+        </div>
+        <div class="feature-item">
+            <h4>Комплексный подход</h4>
+            <p>Мойка, детейлинг и шиномонтаж в одном месте. Экономьте время.</p>
+        </div>
+    </div>
+
+    <section class="booking" id="booking">
+        <h2>Записаться онлайн</h2>
+        <p>Оставьте свой номер, и мы перезвоним в течение 5 минут для уточнения деталей.</p>
+        
+        <!-- ЗАМЕНИ ПОЧТУ НИЖЕ НА СВОЮ -->
+        <form class="form-group" action="https://formsubmit.co/твоя_почта@mail.ru" method="POST">
+            
+            <!-- Скрытые поля для настройки FormSubmit -->
+            <input type="hidden" name="_subject" value="Новая заявка с сайта Сияние (Омск)!">
+            <input type="hidden" name="_captcha" value="false">
+            <!-- Куда перекинуть после отправки -->
+            <input type="hidden" name="_next" value="https://yandex.ru/maps/-/CXghEHJr"> 
+
+            <input type="text" name="Имя" placeholder="Ваше имя" required>
+            <input type="tel" name="Телефон" placeholder="Ваш телефон" required>
+            
+            <!-- Выбор услуги -->
+            <select name="Услуга" style="padding: 15px; border-radius: 5px; border: 1px solid #444; background: #111; color: #fff; font-size: 16px;">
+                <option value="Мойка">Автомойка</option>
+                <option value="Детейлинг">Детейлинг</option>
+                <option value="Шиномонтаж">Шиномонтаж</option>
+            </select>
+
+            <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+    </section>
+
+    <footer>
+        <p><strong>Сияние</strong> — Автомойка, детейлинг, шиномонтаж</p>
+        <p>г. Омск, ул. Лермонтова, 99</p>
+        <p class="footer-time">Работаем круглосуточно</p>
+        <p>+7 (913) 642-33-33</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #555;">Демо-лендинг для ознакомления.</p>
+    </footer>
+
+</body>
+</html>
